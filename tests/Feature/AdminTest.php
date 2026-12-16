@@ -70,4 +70,28 @@ class AdminTest extends TestCase
         $this->postJson('/api/auth/signup', (new Client('again@hideroll.test'))->signup() + ['invite' => $invite->token])->assertForbidden();
         $this->assertNotNull($invite->fresh()->used_at);
     }
+
+    public function test_a_disabled_account_is_signed_out_on_its_next_request(): void
+    {
+        $user = User::factory()->create();
+        $this->actingAs($user)->get('/')->assertOk();
+
+        $user->forceFill(['disabled_at' => now()])->save();
+
+        $this->get('/')->assertRedirect('/login');
+        $this->assertGuest();
+
+        $this->actingAs($user->fresh())->getJson('/api/sync')->assertUnauthorized();
+        $this->assertGuest();
+    }
+
+    public function test_disabling_cancels_remember_me_cookies(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $user = User::factory()->create(['remember_token' => 'old-token']);
+
+        Livewire::actingAs($admin)->test(Users::class)->call('toggleDisabled', $user->id);
+
+        $this->assertNotSame('old-token', $user->fresh()->remember_token);
+    }
 }

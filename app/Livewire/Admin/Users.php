@@ -6,6 +6,7 @@ use App\Library\AccountEraser;
 use App\Models\Item;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -47,6 +48,7 @@ class Users extends Component
 
         if ($user->disabled_at) {
             DB::table('sessions')->where('user_id', $user->id)->delete();
+            $user->forceFill(['remember_token' => Str::random(60)])->save();
         }
     }
 
