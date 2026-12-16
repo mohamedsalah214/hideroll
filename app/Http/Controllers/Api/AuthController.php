@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Library\AccountEraser;
 use App\Models\Collection;
 use App\Models\Invite;
 use App\Models\User;
@@ -183,6 +184,28 @@ class AuthController extends Controller
         DB::table('sessions')->where('user_id', $user->id)->where('id', '!=', $request->session()->getId())->delete();
 
         return response()->json(['keys' => $user->keyAttributes()]);
+    }
+
+    /** Delete the account and every file in it. Proven with the password (as a login key). */
+    public function deleteAccount(Request $request, AccountEraser $eraser): JsonResponse
+    {
+        $user = $request->user();
+        $request->validate(['login_key' => KeyRules::secret()]);
+
+        if (! Hash::check($request->input('login_key'), $user->login_key_hash)) {
+            throw ValidationException::withMessages(['password' => __('Wrong password.')]);
+        }
+
+        if ($user->is_admin && User::query()->where('is_admin', true)->count() === 1 && User::query()->count() > 1) {
+            throw ValidationException::withMessages(['password' => __('You are the only admin. Make someone else an admin first.')]);
+        }
+
+        Auth::logout();
+        $eraser->erase($user);
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return response()->json(['ok' => true]);
     }
 
     protected function setPassword(User $user, array $data): void

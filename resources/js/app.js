@@ -11,6 +11,7 @@ import { signOut } from './keys.js';
 import { sharedAlbum } from './share.js';
 import { mapPage } from './map.js';
 import { codesPage } from './codes.js';
+import { passwordForm, recoveryPhrase, deleteAccount } from './settings.js';
 import { t, tc, formatBytes } from './i18n.js';
 
 window.Vault = window.Vault || {};
@@ -63,6 +64,9 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('sharedAlbum', sharedAlbum);
     Alpine.data('mapPage', mapPage);
     Alpine.data('codesPage', codesPage);
+    Alpine.data('passwordForm', passwordForm);
+    Alpine.data('recoveryPhrase', recoveryPhrase);
+    Alpine.data('deleteAccount', deleteAccount);
 });
 
 /* Offline support for the authenticator (installable as an app). */

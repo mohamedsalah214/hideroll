@@ -35,6 +35,7 @@ Route::middleware('auth')->group(function () {
     Route::view('/albums', 'albums.index')->name('albums');
     Route::view('/map', 'map.index')->name('map');
     Route::view('/codes', 'codes.index')->name('codes');
+    Route::view('/settings', 'settings.index')->name('settings');
 });
 /*
 | JSON API for the browser app. It runs in the web group (session cookie and
@@ -53,6 +54,7 @@ Route::prefix('api')->name('api.')->group(function () {
         Route::post('/auth/logout', [AuthController::class, 'logout'])->name('auth.logout');
         Route::get('/account/keys', [AuthController::class, 'keys'])->name('account.keys');
         Route::post('/account/password', [AuthController::class, 'changePassword'])->name('account.password');
+        Route::post('/account/delete', [AuthController::class, 'deleteAccount'])->name('account.delete');
 
         Route::get('/sync', SyncController::class)->name('sync');
 
