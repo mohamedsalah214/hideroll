@@ -23,7 +23,7 @@ class AuthTest extends TestCase
 
         $user = User::query()->sole();
         $this->assertAuthenticatedAs($user);
-        $this->assertSame('owner@vault.test', $user->email);
+        $this->assertSame('owner@hideroll.test', $user->email);
         $this->assertSame(Collection::UPLOADS, $user->collections()->sole()->type);
 
         // Nothing readable is stored: the uploads album name opens only with keys the server never had.
@@ -36,10 +36,10 @@ class AuthTest extends TestCase
     {
         User::factory()->create();
 
-        $this->postJson('/api/auth/signup', (new Client('second@vault.test'))->signup())->assertForbidden();
+        $this->postJson('/api/auth/signup', (new Client('second@hideroll.test'))->signup())->assertForbidden();
 
-        config(['vault.registration' => 'open', 'vault.default_storage_gb' => 5]);
-        $this->postJson('/api/auth/signup', (new Client('second@vault.test'))->signup())
+        config(['hideroll.registration' => 'open', 'hideroll.default_storage_gb' => 5]);
+        $this->postJson('/api/auth/signup', (new Client('second@hideroll.test'))->signup())
             ->assertCreated()
             ->assertJsonPath('user.is_admin', false)
             ->assertJsonPath('user.storage_limit', 5 * 1024 ** 3);
@@ -61,7 +61,7 @@ class AuthTest extends TestCase
         $this->postJson('/api/auth/logout')->assertOk();
         $this->assertGuest();
 
-        $params = $this->postJson('/api/auth/params', ['email' => 'OWNER@vault.test'])->assertOk()->json();
+        $params = $this->postJson('/api/auth/params', ['email' => 'OWNER@hideroll.test'])->assertOk()->json();
         $this->assertSame($client->attributes['kek_salt'], $params['kek_salt']);
 
         $wrong = $this->postJson('/api/auth/login', $client->login($params, 'wrong password'));
@@ -77,9 +77,9 @@ class AuthTest extends TestCase
 
     public function test_unknown_emails_get_a_stable_fake_salt(): void
     {
-        $first = $this->postJson('/api/auth/params', ['email' => 'nobody@vault.test'])->json();
-        $second = $this->postJson('/api/auth/params', ['email' => 'nobody@vault.test'])->json();
-        $other = $this->postJson('/api/auth/params', ['email' => 'someone@vault.test'])->json();
+        $first = $this->postJson('/api/auth/params', ['email' => 'nobody@hideroll.test'])->json();
+        $second = $this->postJson('/api/auth/params', ['email' => 'nobody@hideroll.test'])->json();
+        $other = $this->postJson('/api/auth/params', ['email' => 'someone@hideroll.test'])->json();
 
         $this->assertSame($first, $second);
         $this->assertNotSame($first['kek_salt'], $other['kek_salt']);

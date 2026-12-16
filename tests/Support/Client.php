@@ -21,7 +21,7 @@ class Client
 
     public array $attributes = [];
 
-    public function __construct(public string $email = 'owner@vault.test', public string $password = 'correct horse battery staple') {}
+    public function __construct(public string $email = 'owner@hideroll.test', public string $password = 'correct horse battery staple') {}
 
     public static function b64(string $bytes): string
     {

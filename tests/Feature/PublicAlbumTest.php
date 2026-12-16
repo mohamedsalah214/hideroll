@@ -15,11 +15,11 @@ class PublicAlbumTest extends TestCase
 
     private function sharedAlbum(): array
     {
-        Storage::fake('vault');
+        Storage::fake('hideroll');
         $owner = User::factory()->create(['name' => 'Mohamed']);
         $album = Collection::factory()->create(['owner_id' => $owner->id]);
         $item = Item::factory()->ready()->create(['owner_id' => $owner->id, 'object_path' => 'items/x/content.bin', 'size' => 9]);
-        Storage::disk('vault')->put('items/x/content.bin', 'encrypted');
+        Storage::disk('hideroll')->put('items/x/content.bin', 'encrypted');
         $album->items()->attach($item, ['encrypted_key' => base64_encode(random_bytes(48)), 'key_nonce' => base64_encode(random_bytes(24))]);
 
         $this->actingAs($owner)->postJson("/api/collections/{$album->id}/share", ['allows_download' => false])->assertOk();

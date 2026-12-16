@@ -25,13 +25,13 @@ class SettingsTest extends TestCase
     public function test_name_and_email(): void
     {
         $user = User::factory()->create();
-        User::factory()->create(['email' => 'taken@vault.test']);
+        User::factory()->create(['email' => 'taken@hideroll.test']);
 
         Livewire::actingAs($user)->test(Profile::class)
-            ->set('email', 'taken@vault.test')->call('save')->assertHasErrors('email')
-            ->set('name', 'Mohamed Mahmoud')->set('email', 'NEW@vault.test')->call('save')->assertHasNoErrors();
+            ->set('email', 'taken@hideroll.test')->call('save')->assertHasErrors('email')
+            ->set('name', 'Mohamed Mahmoud')->set('email', 'NEW@hideroll.test')->call('save')->assertHasNoErrors();
 
-        $this->assertSame('new@vault.test', $user->fresh()->email);
+        $this->assertSame('new@hideroll.test', $user->fresh()->email);
         $this->assertSame('Mohamed Mahmoud', $user->fresh()->name);
     }
 
@@ -52,11 +52,11 @@ class SettingsTest extends TestCase
 
     public function test_delete_account_needs_the_password_and_removes_everything(): void
     {
-        Storage::fake('vault');
+        Storage::fake('hideroll');
         $client = new Client;
         $this->postJson('/api/auth/signup', $client->signup())->assertCreated();
         $user = User::query()->sole();
-        Storage::disk('vault')->put("items/{$user->id}/1/content.bin", 'x');
+        Storage::disk('hideroll')->put("items/{$user->id}/1/content.bin", 'x');
 
         $this->postJson('/api/account/delete', ['login_key' => Client::loginKey(random_bytes(32))])->assertJsonValidationErrors('password');
 
@@ -64,7 +64,7 @@ class SettingsTest extends TestCase
         $this->assertGuest();
         $this->assertSame(0, User::query()->count());
         $this->assertSame(0, Collection::withTrashed()->count());
-        Storage::disk('vault')->assertMissing("items/{$user->id}/1/content.bin");
+        Storage::disk('hideroll')->assertMissing("items/{$user->id}/1/content.bin");
     }
 
     public function test_the_only_admin_cannot_leave_others_behind(): void

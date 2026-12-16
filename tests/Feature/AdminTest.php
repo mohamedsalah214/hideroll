@@ -30,7 +30,7 @@ class AdminTest extends TestCase
 
     public function test_limits_disable_admin_and_delete(): void
     {
-        Storage::fake('vault');
+        Storage::fake('hideroll');
         $admin = User::factory()->admin()->create();
         $user = User::factory()->create();
 
@@ -53,21 +53,21 @@ class AdminTest extends TestCase
     {
         $admin = User::factory()->admin()->create();
         Livewire::actingAs($admin)->test(Invites::class)
-            ->set('email', 'friend@vault.test')->set('limitGb', '1')->call('create')
+            ->set('email', 'friend@hideroll.test')->set('limitGb', '1')->call('create')
             ->assertSet('created', fn ($url) => str_contains($url, '/signup?invite='));
 
         $invite = Invite::query()->sole();
         auth()->logout();
 
-        $this->get('/signup?invite='.$invite->token)->assertOk()->assertSee('friend@vault.test');
+        $this->get('/signup?invite='.$invite->token)->assertOk()->assertSee('friend@hideroll.test');
 
-        $this->postJson('/api/auth/signup', (new Client('other@vault.test'))->signup() + ['invite' => $invite->token])->assertJsonValidationErrors('email');
+        $this->postJson('/api/auth/signup', (new Client('other@hideroll.test'))->signup() + ['invite' => $invite->token])->assertJsonValidationErrors('email');
 
-        $this->postJson('/api/auth/signup', (new Client('friend@vault.test'))->signup() + ['invite' => $invite->token])
+        $this->postJson('/api/auth/signup', (new Client('friend@hideroll.test'))->signup() + ['invite' => $invite->token])
             ->assertCreated()->assertJsonPath('user.storage_limit', 1024 ** 3);
 
         $this->postJson('/api/auth/logout');
-        $this->postJson('/api/auth/signup', (new Client('again@vault.test'))->signup() + ['invite' => $invite->token])->assertForbidden();
+        $this->postJson('/api/auth/signup', (new Client('again@hideroll.test'))->signup() + ['invite' => $invite->token])->assertForbidden();
         $this->assertNotNull($invite->fresh()->used_at);
     }
 }

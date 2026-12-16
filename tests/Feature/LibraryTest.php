@@ -22,7 +22,7 @@ class LibraryTest extends TestCase
     {
         parent::setUp();
 
-        Storage::fake('vault');
+        Storage::fake('hideroll');
         $this->client = new Client;
         $this->postJson('/api/auth/signup', $this->client->signup())->assertCreated();
         $this->uploads = Collection::query()->sole();
@@ -52,7 +52,7 @@ class LibraryTest extends TestCase
             'keys' => $keys,
         ])->assertCreated()->json('id');
 
-        $partSize = config('vault.part_mb') * 1024 * 1024;
+        $partSize = config('hideroll.part_mb') * 1024 * 1024;
         foreach (str_split($content, $partSize) as $index => $part) {
             $this->call('PUT', "/api/items/{$id}/parts/{$index}", [], [], [], ['CONTENT_TYPE' => 'application/octet-stream', 'HTTP_ACCEPT' => 'application/json'], $part)->assertOk();
         }
@@ -86,13 +86,13 @@ class LibraryTest extends TestCase
         $this->assertSame('tiny thumbnail', Client::decrypt($thumb, $item['thumb_header'], $fileKey));
 
         // The server only ever held ciphertext.
-        $stored = Storage::disk('vault')->get(Item::find($id)->object_path);
+        $stored = Storage::disk('hideroll')->get(Item::find($id)->object_path);
         $this->assertStringNotContainsString(substr($photo, 0, 64), $stored);
     }
 
     public function test_large_files_arrive_in_ordered_parts(): void
     {
-        config(['vault.part_mb' => 1]);
+        config(['hideroll.part_mb' => 1]);
         $photo = random_bytes((int) (2.5 * 1024 * 1024));
         $id = $this->upload($photo, fileKey: $key);
 
@@ -177,7 +177,7 @@ class LibraryTest extends TestCase
         $path = Item::find($id)->object_path;
         $this->postJson('/api/trash/empty')->assertJsonPath('deleted', 1);
 
-        Storage::disk('vault')->assertMissing($path);
+        Storage::disk('hideroll')->assertMissing($path);
         $tombstone = $this->getJson('/api/sync')->json('items.0');
         $this->assertSame('deleted', $tombstone['status']);
         $this->assertNull($tombstone['metadata']);

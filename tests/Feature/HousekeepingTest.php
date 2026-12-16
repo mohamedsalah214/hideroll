@@ -14,17 +14,17 @@ class HousekeepingTest extends TestCase
 
     public function test_old_trash_is_deleted_for_good(): void
     {
-        Storage::fake('vault');
+        Storage::fake('hideroll');
         $user = User::factory()->create();
         $old = Item::factory()->ready()->create(['owner_id' => $user->id, 'trashed_at' => now()->subDays(31), 'object_path' => "items/{$user->id}/1/content.bin"]);
         $recent = Item::factory()->ready()->create(['owner_id' => $user->id, 'trashed_at' => now()->subDays(5)]);
         $kept = Item::factory()->ready()->create(['owner_id' => $user->id]);
-        Storage::disk('vault')->put("items/{$user->id}/{$old->id}/content.bin", 'x');
+        Storage::disk('hideroll')->put("items/{$user->id}/{$old->id}/content.bin", 'x');
 
-        $this->artisan('vault:purge-trash')->assertSuccessful();
+        $this->artisan('hideroll:purge-trash')->assertSuccessful();
 
         $this->assertSame(Item::DELETED, $old->fresh()->status);
-        Storage::disk('vault')->assertMissing("items/{$user->id}/{$old->id}/content.bin");
+        Storage::disk('hideroll')->assertMissing("items/{$user->id}/{$old->id}/content.bin");
         $this->assertSame(Item::READY, $recent->fresh()->status);
         $this->assertSame(Item::READY, $kept->fresh()->status);
     }
@@ -38,7 +38,7 @@ class HousekeepingTest extends TestCase
         $tomb = Item::factory()->create(['owner_id' => $user->id, 'status' => Item::DELETED]);
         Item::query()->whereKey($tomb->id)->update(['updated_at' => now()->subYear()]);
 
-        $this->artisan('vault:clean-up')->assertSuccessful();
+        $this->artisan('hideroll:clean-up')->assertSuccessful();
 
         $this->assertModelMissing($stale);
         $this->assertModelMissing($tomb);
