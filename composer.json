@@ -3,13 +3,23 @@
     "name": "mohamedsalah214/vault",
     "type": "project",
     "description": "Self-hosted, end-to-end encrypted photo storage and two-factor authenticator, built with Laravel and Livewire.",
-    "keywords": ["laravel", "livewire", "end-to-end-encryption", "photos", "2fa", "totp", "self-hosted", "privacy"],
+    "keywords": [
+        "laravel",
+        "livewire",
+        "end-to-end-encryption",
+        "photos",
+        "2fa",
+        "totp",
+        "self-hosted",
+        "privacy"
+    ],
     "license": "MIT",
     "require": {
         "php": "^8.3",
         "ext-sodium": "*",
         "laravel/framework": "^13.0",
         "laravel/tinker": "^3.0",
+        "league/flysystem-aws-s3-v3": "^3.0",
         "livewire/livewire": "^3.6"
     },
     "require-dev": {
