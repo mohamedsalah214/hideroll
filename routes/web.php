@@ -4,11 +4,26 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CollectionController;
 use App\Http\Controllers\Api\ItemController;
 use App\Http\Controllers\Api\SyncController;
+use App\Http\Controllers\LocaleController;
+use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => 'ok')->name('photos');
-Route::get('/login', fn () => 'login')->name('login');
+Route::get('/locale/{locale}', LocaleController::class)->name('locale');
+Route::get('/manifest.webmanifest', fn () => response(view('manifest'), 200, ['Content-Type' => 'application/manifest+json']))->name('manifest');
 
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [PageController::class, 'login'])->name('login');
+    Route::get('/signup', [PageController::class, 'signup'])->name('signup');
+    Route::get('/recover', [PageController::class, 'recover'])->name('recover');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/', [PageController::class, 'photos'])->name('photos');
+    Route::get('/favorites', [PageController::class, 'photos'])->defaults('view', 'favorites')->name('favorites');
+    Route::get('/trash', [PageController::class, 'photos'])->defaults('view', 'trash')->name('trash');
+    Route::get('/albums/{album}', [PageController::class, 'photos'])->defaults('view', 'album')->whereNumber('album')->name('albums.show');
+    Route::view('/albums', 'albums.index')->name('albums');
+});
 /*
 | JSON API for the browser app. It runs in the web group (session cookie and
 | CSRF token), because the only client is this app's own JavaScript.
