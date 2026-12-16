@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\AuthenticatorController;
 use App\Http\Controllers\Api\CollectionController;
 use App\Http\Controllers\Api\ItemController;
 use App\Http\Controllers\Api\PublicAlbumController;
@@ -73,5 +74,11 @@ Route::prefix('api')->name('api.')->group(function () {
         Route::post('/items/restore', [ItemController::class, 'restore'])->name('items.restore');
         Route::post('/items/delete', [ItemController::class, 'destroy'])->name('items.destroy');
         Route::post('/trash/empty', [ItemController::class, 'emptyTrash'])->name('trash.empty');
+
+        Route::get('/authenticator', [AuthenticatorController::class, 'index'])->name('authenticator.index');
+        Route::post('/authenticator/key', [AuthenticatorController::class, 'storeKey'])->name('authenticator.key');
+        Route::post('/authenticator/entries', [AuthenticatorController::class, 'store'])->name('authenticator.store');
+        Route::put('/authenticator/entries/{entry}', [AuthenticatorController::class, 'update'])->name('authenticator.update');
+        Route::delete('/authenticator/entries/{entry}', [AuthenticatorController::class, 'destroy'])->name('authenticator.destroy');
     });
 });
