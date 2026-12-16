@@ -34,6 +34,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/albums/{album}', [PageController::class, 'album'])->whereNumber('album')->name('albums.show');
     Route::view('/albums', 'albums.index')->name('albums');
     Route::view('/map', 'map.index')->name('map');
+    Route::view('/codes', 'codes.index')->name('codes');
 });
 /*
 | JSON API for the browser app. It runs in the web group (session cookie and

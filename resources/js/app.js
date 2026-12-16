@@ -10,6 +10,7 @@ import { albumsPage, albumActions } from './albums.js';
 import { signOut } from './keys.js';
 import { sharedAlbum } from './share.js';
 import { mapPage } from './map.js';
+import { codesPage } from './codes.js';
 import { t, tc, formatBytes } from './i18n.js';
 
 window.Vault = window.Vault || {};
@@ -61,4 +62,20 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('albumActions', albumActions);
     Alpine.data('sharedAlbum', sharedAlbum);
     Alpine.data('mapPage', mapPage);
+    Alpine.data('codesPage', codesPage);
 });
+
+/* Offline support for the authenticator (installable as an app). */
+if ('serviceWorker' in navigator && window.Vault.user) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+        navigator.serviceWorker.ready.then((registration) => {
+            const urls = [
+                ...[...document.scripts].map((s) => s.src).filter(Boolean),
+                ...[...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.href),
+            ];
+            if (location.pathname === '/codes') urls.push('/codes');
+            registration.active?.postMessage({ type: 'cache', urls });
+        });
+    });
+}
