@@ -8,6 +8,7 @@ import { uploaderStore } from './uploader.js';
 import { photosPage } from './photos.js';
 import { albumsPage, albumActions } from './albums.js';
 import { signOut } from './keys.js';
+import { sharedAlbum } from './share.js';
 import { t, tc, formatBytes } from './i18n.js';
 
 window.Vault = window.Vault || {};
@@ -57,4 +58,5 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('photosPage', photosPage);
     Alpine.data('albumsPage', albumsPage);
     Alpine.data('albumActions', albumActions);
+    Alpine.data('sharedAlbum', sharedAlbum);
 });
