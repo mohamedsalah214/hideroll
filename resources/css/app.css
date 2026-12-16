@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* Classes used in Blade views, PHP and the JavaScript that renders photos. */
+@source "../views";
+@source "../js";
+@source "../../app";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, "Segoe UI", Tahoma, sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", Consolas, monospace;
+
+    --color-brand-300: #c4b5fd;
+    --color-brand-400: #a78bfa;
+    --color-brand-500: #8b5cf6;
+    --color-brand-600: #7c3aed;
+    --color-brand-700: #6d28d9;
+
+    --color-accent-400: #f0abfc;
+    --color-accent-500: #e879f9;
+
+    --color-ink-950: #08060f;
+    --color-ink-900: #0e0b19;
+    --color-ink-800: #161227;
+
+    --animate-fade-in: fade-in .25s ease-out;
+    --animate-pop: pop .3s cubic-bezier(.2, .8, .2, 1);
+
+    @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    @keyframes pop {
+        from { transform: scale(.96); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+}
+
+@layer base {
+    html { -webkit-tap-highlight-color: transparent; }
+
+    body {
+        @apply bg-slate-50 font-sans text-slate-800 antialiased dark:bg-ink-950 dark:text-slate-200;
+    }
+
+    ::selection { @apply bg-brand-500/25; }
+
+    [x-cloak] { display: none !important; }
+
+    /* Numbers, codes and URLs read left-to-right inside the RTL layout. */
+    .ltr { direction: ltr; unicode-bidi: isolate; }
+}
+
+@layer components {
+    /* Surfaces */
+    .panel {
+        @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm shadow-slate-900/[0.03]
+            dark:border-white/[0.07] dark:bg-white/[0.025] dark:shadow-none;
+    }
+    .panel-header {
+        @apply flex items-center gap-3 border-b border-slate-100 px-5 py-4 dark:border-white/[0.06];
+    }
+    .panel-title { @apply text-sm font-semibold text-slate-900 dark:text-white; }
+
+    /* Buttons */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+            transition duration-150 select-none
+            focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/25
+            disabled:cursor-not-allowed disabled:opacity-60;
+    }
+    .btn-sm { @apply rounded-lg px-3 py-1.5 text-xs; }
+    .btn-primary {
+        @apply bg-gradient-to-br from-brand-500 to-fuchsia-500 text-white shadow-lg shadow-brand-500/25
+            hover:from-brand-400 hover:to-fuchsia-400 hover:shadow-brand-500/35 active:scale-[.98];
+    }
+    .btn-ghost {
+        @apply border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50
+            dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:bg-white/[0.08];
+    }
+    .btn-danger {
+        @apply border border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100
+            dark:border-rose-500/20 dark:bg-rose-500/10 dark:text-rose-400 dark:hover:bg-rose-500/20;
+    }
+    .btn-icon { @apply size-9 p-0; }
+
+    /* Forms */
+    .label { @apply mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300; }
+    .hint { @apply mt-1.5 text-xs text-slate-500 dark:text-slate-400; }
+    .error { @apply mt-1.5 text-xs font-medium text-rose-600 dark:text-rose-400; }
+    .input {
+        @apply block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900
+            placeholder:text-slate-400 transition
+            focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15
+            dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-slate-500
+            dark:focus:border-brand-400;
+    }
+    .input-invalid { @apply border-rose-400 focus:border-rose-500 focus:ring-rose-500/15 dark:border-rose-500/60; }
+
+    /* Badges & chips */
+    .chip { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium; }
+    .chip-muted { @apply bg-slate-100 text-slate-600 dark:bg-white/[0.06] dark:text-slate-300; }
+
+    /* Navigation */
+    .nav-link {
+        @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 transition
+            hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.05] dark:hover:text-white;
+    }
+    .nav-link-active {
+        @apply bg-brand-500/10 text-brand-700 hover:bg-brand-500/10 hover:text-brand-700
+            dark:bg-brand-400/10 dark:text-brand-300 dark:hover:bg-brand-400/10 dark:hover:text-brand-300;
+    }
+
+    /* Menus */
+    .menu {
+        @apply absolute end-0 z-30 mt-2 min-w-48 overflow-hidden rounded-xl border border-slate-200 bg-white p-1 shadow-xl
+            dark:border-white/10 dark:bg-ink-800;
+    }
+    .menu-item {
+        @apply flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-sm text-slate-700 transition
+            hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-white/[0.06];
+    }
+
+    /* Photo grid */
+    .tile {
+        @apply relative block aspect-square overflow-hidden bg-slate-200 outline-none dark:bg-white/[0.05];
+    }
+    .tile img { @apply size-full object-cover transition duration-300; }
+    .tile:focus-visible { @apply ring-4 ring-brand-500/60 ring-inset; }
+}
