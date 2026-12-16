@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Collection;
+use App\Models\Invite;
 use App\Models\User;
+use App\Support\Base64Key;
 use App\Support\KeyRules;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -38,9 +40,14 @@ class AuthController extends Controller
     public function signup(Request $request): JsonResponse
     {
         $first = User::query()->doesntExist();
+        $invite = Invite::findUsable($request->input('invite'));
 
-        if (! $first && config('vault.registration') !== 'open') {
-            abort(403, __('Sign-up is closed on this server.'));
+        if (! $first && config('vault.registration') !== 'open' && ! ($invite && config('vault.registration') === 'invite')) {
+            abort(403, $request->filled('invite') ? __('This invite link is not valid any more.') : __('Sign-up is closed on this server.'));
+        }
+
+        if ($invite && ! $invite->allows((string) $request->input('email'))) {
+            throw ValidationException::withMessages(['email' => __('This invite is for another e-mail address.')]);
         }
 
         $data = $request->validate([
@@ -49,20 +56,22 @@ class AuthController extends Controller
             'login_key' => KeyRules::secret(),
             'recovery_auth' => KeyRules::secret(),
             'uploads_collection' => ['required', 'array'],
-            'uploads_collection.encrypted_key' => ['required', 'string', 'max:128'],
-            'uploads_collection.key_nonce' => ['required', 'string', 'max:64'],
-            'uploads_collection.encrypted_name' => ['required', 'string', 'max:1000'],
-            'uploads_collection.name_nonce' => ['required', 'string', 'max:64'],
+            'uploads_collection.encrypted_key' => ['required', Base64Key::bytes(48)],
+            'uploads_collection.key_nonce' => ['required', Base64Key::bytes(24)],
+            'uploads_collection.encrypted_name' => ['required', Base64Key::upTo(600)],
+            'uploads_collection.name_nonce' => ['required', Base64Key::bytes(24)],
         ] + KeyRules::account());
 
-        $user = DB::transaction(function () use ($data, $first) {
+        $user = DB::transaction(function () use ($data, $first, $invite) {
             $user = new User(collect($data)->only(['name', ...User::KEY_ATTRIBUTES])->all());
             $user->email = Str::lower($data['email']);
             $user->login_key_hash = Hash::make($data['login_key']);
             $user->recovery_auth_hash = Hash::make($data['recovery_auth']);
             $user->is_admin = $first;
-            $user->storage_limit = $this->defaultLimit($first);
+            $user->storage_limit = $invite?->storage_limit ?? $this->defaultLimit($first);
             $user->save();
+
+            $invite?->forceFill(['used_by' => $user->id, 'used_at' => now()])->save();
 
             $user->collections()->create(['type' => Collection::UPLOADS] + $data['uploads_collection']);
 
