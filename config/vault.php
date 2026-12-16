@@ -1,0 +1,44 @@
+<?php
+
+return [
+
+    /*
+    | Who can create an account: "open" (anyone), "invite" (a link from an
+    | admin) or "closed". The very first account can always be created, and
+    | becomes the admin.
+    */
+    'registration' => env('VAULT_REGISTRATION', 'invite'),
+
+    /*
+    | Storage each new account gets, in gigabytes (encrypted bytes, thumbnails
+    | included). Empty means no limit. Admins can change it per account.
+    */
+    'default_storage_gb' => env('VAULT_STORAGE_GB', 10),
+
+    /*
+    | Filesystem disk for encrypted objects: "vault" (storage/app/vault) or
+    | "s3" (S3, Cloudflare R2, Backblaze B2, MinIO… see config/filesystems.php).
+    */
+    'disk' => env('VAULT_DISK', 'vault'),
+
+    /* Largest single photo or video, in megabytes (after encryption). */
+    'max_item_mb' => (int) env('VAULT_MAX_ITEM_MB', 2048),
+
+    /* Upload part size in megabytes: the browser sends big files in parts. */
+    'part_mb' => 8,
+
+    /* Days an item stays in the trash before it is deleted for good. */
+    'trash_days' => (int) env('VAULT_TRASH_DAYS', 30),
+
+    /* Argon2id cost for new passwords (the browser does the work). */
+    'kdf' => [
+        'ops' => 3,
+        'mem' => 64 * 1024 * 1024,
+    ],
+
+    'locales' => [
+        'en' => 'English',
+        'ar' => 'Arabic',
+    ],
+
+];
