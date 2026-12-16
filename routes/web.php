@@ -8,6 +8,8 @@ use App\Http\Controllers\Api\PublicAlbumController;
 use App\Http\Controllers\Api\SyncController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\PageController;
+use App\Http\Middleware\EnsureAdmin;
+use App\Livewire\Admin\Users;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/locale/{locale}', LocaleController::class)->name('locale');
@@ -36,6 +38,7 @@ Route::middleware('auth')->group(function () {
     Route::view('/map', 'map.index')->name('map');
     Route::view('/codes', 'codes.index')->name('codes');
     Route::view('/settings', 'settings.index')->name('settings');
+    Route::get('/admin/users', Users::class)->middleware(EnsureAdmin::class)->name('admin.users');
 });
 /*
 | JSON API for the browser app. It runs in the web group (session cookie and
