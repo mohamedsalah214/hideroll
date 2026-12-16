@@ -14,25 +14,25 @@ import { codesPage } from './codes.js';
 import { passwordForm, recoveryPhrase, deleteAccount } from './settings.js';
 import { t, tc, formatBytes } from './i18n.js';
 
-window.Vault = window.Vault || {};
-window.Vault.t = t;
-window.Vault.tc = tc;
-window.Vault.formatBytes = formatBytes;
-window.Vault.signOut = signOut;
+window.Hideroll = window.Hideroll || {};
+window.Hideroll.t = t;
+window.Hideroll.tc = tc;
+window.Hideroll.formatBytes = formatBytes;
+window.Hideroll.signOut = signOut;
 
 document.addEventListener('alpine:init', () => {
     const Alpine = window.Alpine;
 
     /* Theme: "light" | "dark" | "system", remembered per browser. */
     Alpine.store('theme', {
-        mode: (() => { try { return localStorage.getItem('vault-theme') || 'system'; } catch (e) { return 'system'; } })(),
+        mode: (() => { try { return localStorage.getItem('hideroll-theme') || 'system'; } catch (e) { return 'system'; } })(),
         apply() {
             const dark = this.mode === 'dark' || (this.mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
             document.documentElement.classList.toggle('dark', dark);
         },
         toggle() {
             this.mode = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
-            try { localStorage.setItem('vault-theme', this.mode); } catch (e) { /* private mode */ }
+            try { localStorage.setItem('hideroll-theme', this.mode); } catch (e) { /* private mode */ }
             this.apply();
         },
     });
@@ -49,7 +49,7 @@ document.addEventListener('alpine:init', () => {
         },
     });
 
-    if (window.Vault.user) {
+    if (window.Hideroll.user) {
         Alpine.store('library', libraryStore());
         Alpine.store('uploads', uploaderStore());
     }
@@ -70,7 +70,7 @@ document.addEventListener('alpine:init', () => {
 });
 
 /* Offline support for the authenticator (installable as an app). */
-if ('serviceWorker' in navigator && window.Vault.user) {
+if ('serviceWorker' in navigator && window.Hideroll.user) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js').catch(() => {});
         navigator.serviceWorker.ready.then((registration) => {

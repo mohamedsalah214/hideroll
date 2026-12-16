@@ -12,7 +12,7 @@
 <script>
     (() => {
         let mode = 'system';
-        try { mode = localStorage.getItem('vault-theme') || 'system'; } catch (e) {}
+        try { mode = localStorage.getItem('hideroll-theme') || 'system'; } catch (e) {}
         const dark = mode === 'dark' || (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.toggle('dark', dark);
     })();
@@ -27,4 +27,4 @@
 </style>
 
 <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
-<link rel="stylesheet" href="{{ asset('build/vault.css') }}?v={{ @filemtime(public_path('build/vault.css')) }}">
+<link rel="stylesheet" href="{{ asset('build/hideroll.css') }}?v={{ @filemtime(public_path('build/hideroll.css')) }}">

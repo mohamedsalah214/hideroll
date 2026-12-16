@@ -13,7 +13,7 @@ import { codeFor, parseOtpauth, isValidSecret } from './totp.js';
 import { fromText, parseFile, importEncrypted, exportEncrypted, exportText } from './importers.js';
 import { t, tc } from './i18n.js';
 
-const cacheKey = () => `vault-auth-cache-${window.Vault?.user?.id}`;
+const cacheKey = () => `hideroll-auth-cache-${window.Hideroll?.user?.id}`;
 
 const emptyEntry = () => ({ type: 'totp', issuer: '', account: '', secret: '', algorithm: 'SHA1', digits: 6, period: 30, counter: 0, tags: [], pinned: false, note: '' });
 

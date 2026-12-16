@@ -135,7 +135,7 @@ export function fromText(content) {
 
 /* ── Our encrypted backup ──────────────────────────────────────────────── */
 
-export const BACKUP_FORMAT = 'vault-authenticator-backup';
+export const BACKUP_FORMAT = 'hideroll-authenticator-backup';
 
 export async function exportEncrypted(entries, password, kdf = c.DEFAULT_KDF) {
     await c.ready();

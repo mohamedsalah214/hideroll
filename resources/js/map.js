@@ -1,6 +1,6 @@
 /**
  * Photos on a map. Places come from EXIF and are decrypted in the browser;
- * only map tiles are fetched from the tile server (set VAULT_MAP_TILES).
+ * only map tiles are fetched from the tile server (set HIDEROLL_MAP_TILES).
  */
 import L from 'leaflet';
 import { tc } from './i18n.js';

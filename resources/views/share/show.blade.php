@@ -11,7 +11,7 @@
             <x-logo size="size-8" />
             <div class="min-w-0 flex-1">
                 <h1 class="truncate font-bold text-slate-900 dark:text-white" dir="auto" x-text="name || @js(__('Shared album'))"></h1>
-                <p class="truncate text-xs text-slate-500" x-show="state === 'ready'" x-text="Vault.t('Shared by :name', { name: owner }) + ' · ' + countLabel()"></p>
+                <p class="truncate text-xs text-slate-500" x-show="state === 'ready'" x-text="Hideroll.t('Shared by :name', { name: owner }) + ' · ' + countLabel()"></p>
             </div>
             <x-locale-switch />
             <x-theme-toggle />

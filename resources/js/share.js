@@ -40,7 +40,7 @@ export function sharedAlbum(token) {
                     return { ...row, key, meta: c.decryptJson(row.metadata, row.metadata_header, key) };
                 }).sort((a, b) => (b.meta.takenAt || 0) - (a.meta.takenAt || 0));
 
-                document.title = `${this.name} · ${window.Vault?.name || ''}`;
+                document.title = `${this.name} · ${window.Hideroll?.name || ''}`;
                 this.state = 'ready';
             } catch (error) {
                 this.error = error.message;

@@ -107,7 +107,7 @@
     "In 30 days": "بعد 30 يومًا",
     "In 7 days": "بعد 7 أيام",
     "Info": "معلومات",
-    "Invite links work only when VAULT_REGISTRATION=invite.": "روابط الدعوة تعمل فقط عندما يكون VAULT_REGISTRATION=invite.",
+    "Invite links work only when HIDEROLL_REGISTRATION=invite.": "روابط الدعوة تعمل فقط عندما يكون HIDEROLL_REGISTRATION=invite.",
     "Invites": "الدعوات",
     "Items": "العناصر",
     "Items are deleted for good after :days days.": "تُحذف العناصر نهائيًا بعد :days يومًا.",

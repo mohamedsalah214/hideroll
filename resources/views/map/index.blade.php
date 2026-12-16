@@ -1,5 +1,5 @@
 <x-layouts.app :title="__('Map')">
-    <div x-data="mapPage(@js(['url' => config('vault.map.tiles'), 'attribution' => config('vault.map.attribution')]))">
+    <div x-data="mapPage(@js(['url' => config('hideroll.map.tiles'), 'attribution' => config('hideroll.map.attribution')]))">
         <link rel="stylesheet" href="{{ asset('vendor/leaflet/leaflet.css') }}">
 
         <div class="mb-6">

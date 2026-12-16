@@ -6,12 +6,12 @@
     </div>
     <div class="space-y-5 p-6">
         @if ($mode !== 'invite')
-            <p class="rounded-xl bg-amber-500/10 p-3 text-sm text-amber-800 dark:text-amber-300">{{ __('Invite links work only when VAULT_REGISTRATION=invite.') }}</p>
+            <p class="rounded-xl bg-amber-500/10 p-3 text-sm text-amber-800 dark:text-amber-300">{{ __('Invite links work only when HIDEROLL_REGISTRATION=invite.') }}</p>
         @endif
 
         <form wire:submit="create" class="grid gap-3 sm:grid-cols-[1fr_8rem_9rem_auto] sm:items-end">
             <div><label class="label">{{ __('E-mail (optional)') }}</label><input type="email" class="input ltr" wire:model="email" placeholder="friend@example.com">@error('email') <p class="error">{{ $message }}</p> @enderror</div>
-            <div><label class="label">{{ __('Storage (GB)') }}</label><input type="number" step="0.1" class="input ltr" wire:model="limitGb" placeholder="{{ config('vault.default_storage_gb') ?: '∞' }}"></div>
+            <div><label class="label">{{ __('Storage (GB)') }}</label><input type="number" step="0.1" class="input ltr" wire:model="limitGb" placeholder="{{ config('hideroll.default_storage_gb') ?: '∞' }}"></div>
             <div><label class="label">{{ __('Expires') }}</label>
                 <select class="input" wire:model="days"><option value="1">{{ __('In 1 day') }}</option><option value="7">{{ __('In 7 days') }}</option><option value="30">{{ __('In 30 days') }}</option><option value="0">{{ __('Never') }}</option></select>
             </div>

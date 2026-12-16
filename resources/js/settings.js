@@ -91,7 +91,7 @@ export function deleteAccount() {
 
         async submit() {
             this.error = '';
-            if (this.confirmText.trim().toLowerCase() !== (window.Vault?.user?.email || '').toLowerCase()) {
+            if (this.confirmText.trim().toLowerCase() !== (window.Hideroll?.user?.email || '').toLowerCase()) {
                 return (this.error = t('Type your e-mail address to confirm.'));
             }
             this.busy = true;
@@ -100,7 +100,7 @@ export function deleteAccount() {
                 const { loginKey } = await proveCurrent(this.password);
                 await post('/api/account/delete', { login_key: loginKey });
                 forget();
-                window.location.href = window.Vault?.routes?.login || '/login';
+                window.location.href = window.Hideroll?.routes?.login || '/login';
             } catch (error) {
                 this.error = message(error);
                 this.busy = false;

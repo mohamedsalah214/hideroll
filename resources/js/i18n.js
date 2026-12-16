@@ -1,6 +1,6 @@
-/** Translations from lang/{locale}.json, injected by the server as window.Vault.i18n. */
+/** Translations from lang/{locale}.json, injected by the server as window.Hideroll.i18n. */
 export function t(key, replace = {}) {
-    const dict = window.Vault?.i18n || {};
+    const dict = window.Hideroll?.i18n || {};
     let text = dict[key] || key;
 
     for (const [name, value] of Object.entries(replace)) {

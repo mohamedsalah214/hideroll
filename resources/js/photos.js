@@ -46,7 +46,7 @@ export function photosPage({ view = 'all', album = null } = {}) {
                 const haystack = [
                     m.name, m.camera, date.getFullYear(),
                     date.toLocaleDateString(undefined, { month: 'long' }),
-                    date.toLocaleDateString(window.Vault?.locale, { month: 'long' }),
+                    date.toLocaleDateString(window.Hideroll?.locale, { month: 'long' }),
                     isVideo(m.type) ? 'video' : 'photo',
                 ].join(' ').toLowerCase();
                 return q.split(/\s+/).every((word) => haystack.includes(word));
@@ -78,7 +78,7 @@ export function photosPage({ view = 'all', album = null } = {}) {
             if (key === yesterday) return t('Yesterday');
             const date = new Date(ms);
             const sameYear = date.getFullYear() === new Date().getFullYear();
-            return date.toLocaleDateString(window.Vault?.locale, { weekday: 'short', day: 'numeric', month: 'long', ...(sameYear ? {} : { year: 'numeric' }) });
+            return date.toLocaleDateString(window.Hideroll?.locale, { weekday: 'short', day: 'numeric', month: 'long', ...(sameYear ? {} : { year: 'numeric' }) });
         },
 
         more() {
@@ -306,7 +306,7 @@ export function photosPage({ view = 'all', album = null } = {}) {
         },
 
         formatDate(ms) {
-            return new Date(ms).toLocaleString(window.Vault?.locale, { dateStyle: 'full', timeStyle: 'short' });
+            return new Date(ms).toLocaleString(window.Hideroll?.locale, { dateStyle: 'full', timeStyle: 'short' });
         },
     };
 }

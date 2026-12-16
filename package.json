@@ -4,10 +4,10 @@
     "scripts": {
         "postinstall": "node scripts/fix-libsodium.mjs",
         "build": "npm run build:css && npm run build:js && npm run build:vendor",
-        "build:css": "tailwindcss -i resources/css/app.css -o public/build/vault.css --minify",
+        "build:css": "tailwindcss -i resources/css/app.css -o public/build/hideroll.css --minify",
         "build:js": "esbuild resources/js/app.js --bundle --minify --format=iife --target=es2020 --outdir=public/build --entry-names=[name] --log-level=warning --alias:libsodium-wrappers-sumo=./node_modules/libsodium-wrappers-sumo/dist/modules-sumo/libsodium-wrappers.js",
         "build:vendor": "node scripts/copy-vendor.mjs",
-        "dev": "tailwindcss -i resources/css/app.css -o public/build/vault.css --watch",
+        "dev": "tailwindcss -i resources/css/app.css -o public/build/hideroll.css --watch",
         "test": "node --test tests/js/*.test.mjs"
     },
     "devDependencies": {

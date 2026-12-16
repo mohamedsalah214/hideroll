@@ -12,7 +12,7 @@ const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => set
 
 function afterSignIn() {
     const next = new URLSearchParams(location.search).get('next');
-    window.location.href = next && next.startsWith('/') && !next.startsWith('//') ? next : (window.Vault?.routes?.photos || '/');
+    window.location.href = next && next.startsWith('/') && !next.startsWith('//') ? next : (window.Hideroll?.routes?.photos || '/');
 }
 
 function message(error) {
@@ -38,7 +38,7 @@ export function loginForm() {
                 const kek = c.deriveKek(this.password, params.kek_salt, params.ops_limit, params.mem_limit);
                 const { user, keys } = await post('/api/auth/login', { email: this.email, login_key: c.toB64(c.loginKeyFrom(kek)), remember: this.persistent }, { allowGuest: true });
 
-                window.Vault.user = user;
+                window.Hideroll.user = user;
                 await remember(c.unlockMasterKey(kek, keys), this.persistent);
                 afterSignIn();
             } catch (error) {
@@ -106,7 +106,7 @@ export function signupForm() {
                     ...account.attributes,
                 }, { allowGuest: true });
 
-                window.Vault.user = user;
+                window.Hideroll.user = user;
                 await remember(account.masterKey, this.persistent);
                 this.words = c.recoveryWords(account.recoveryKey);
                 this.step = 'phrase';
@@ -126,7 +126,7 @@ export function signupForm() {
         },
 
         download() {
-            const text = `${window.Vault?.name || 'Vault'} recovery phrase for ${this.email}\n\n${this.words.join(' ')}\n\nKeep it offline. Anyone with these words and your e-mail can read your photos.\n`;
+            const text = `${window.Hideroll?.name || 'Hideroll'} recovery phrase for ${this.email}\n\n${this.words.join(' ')}\n\nKeep it offline. Anyone with these words and your e-mail can read your photos.\n`;
             const url = URL.createObjectURL(new Blob([text], { type: 'text/plain' }));
             const a = Object.assign(document.createElement('a'), { href: url, download: 'recovery-phrase.txt' });
             a.click();
@@ -189,7 +189,7 @@ export function recoverForm() {
                     ...changed.attributes,
                 }, { allowGuest: true });
 
-                window.Vault.user = user;
+                window.Hideroll.user = user;
                 await remember(masterKey, false);
                 afterSignIn();
             } catch (error) {
@@ -224,7 +224,7 @@ export function unlockForm() {
                     throw new Error(t('Wrong password.'));
                 }
                 await remember(key, this.persistent);
-                window.dispatchEvent(new CustomEvent('vault:unlocked'));
+                window.dispatchEvent(new CustomEvent('hideroll:unlocked'));
             } catch (error) {
                 this.error = message(error);
             } finally {

@@ -30,7 +30,7 @@ export async function api(method, url, body = undefined, options = {}) {
 
     if (response.status === 401 || response.status === 419) {
         if (!options.allowGuest) {
-            window.location.href = window.Vault?.routes?.login || '/login';
+            window.location.href = window.Hideroll?.routes?.login || '/login';
         }
         throw new ApiError('Your session has ended. Please sign in again.', response.status);
     }

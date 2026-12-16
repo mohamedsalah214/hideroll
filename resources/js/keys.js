@@ -8,8 +8,8 @@
 import { fromB64, toB64, ready } from './crypto.js';
 import { get, post } from './api.js';
 
-const KEY = 'vault-master-key';
-const OWNER = 'vault-master-key-owner';
+const KEY = 'hideroll-master-key';
+const OWNER = 'hideroll-master-key-owner';
 
 function stores() {
     const list = [];
@@ -20,7 +20,7 @@ function stores() {
 
 export async function masterKey() {
     await ready();
-    const userId = String(window.Vault?.user?.id ?? '');
+    const userId = String(window.Hideroll?.user?.id ?? '');
 
     for (const store of stores()) {
         const value = store.getItem(KEY);
@@ -35,7 +35,7 @@ export async function masterKey() {
 export async function remember(key, persistent = false) {
     await ready();
     forget();
-    const userId = String(window.Vault?.user?.id ?? '');
+    const userId = String(window.Hideroll?.user?.id ?? '');
     const store = persistent ? localStorage : sessionStorage;
     store.setItem(KEY, toB64(key));
     store.setItem(OWNER, userId);
@@ -60,5 +60,5 @@ export async function keyAttributes() {
 export async function signOut() {
     forget();
     try { await post('/api/auth/logout', {}, { allowGuest: true }); } catch (e) { /* already out */ }
-    window.location.href = window.Vault?.routes?.login || '/login';
+    window.location.href = window.Hideroll?.routes?.login || '/login';
 }

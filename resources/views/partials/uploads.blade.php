@@ -3,7 +3,7 @@
      class="fixed bottom-4 end-4 z-[60] w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-white/10 dark:bg-ink-800">
     <div class="flex items-center gap-2 border-b border-slate-100 px-4 py-3 text-sm font-semibold dark:border-white/[0.06]">
         <i class="bi" :class="$store.uploads.active ? 'bi-cloud-arrow-up text-brand-500' : 'bi-check2-circle text-emerald-500'"></i>
-        <span class="me-auto" x-text="$store.uploads.active ? Vault.tc('{1} Encrypting and uploading :count file|[2,*] Encrypting and uploading :count files', $store.uploads.active) : Vault.tc('{1} :count file uploaded|[2,*] :count files uploaded', $store.uploads.done)"></span>
+        <span class="me-auto" x-text="$store.uploads.active ? Hideroll.tc('{1} Encrypting and uploading :count file|[2,*] Encrypting and uploading :count files', $store.uploads.active) : Hideroll.tc('{1} :count file uploaded|[2,*] :count files uploaded', $store.uploads.done)"></span>
         <button type="button" class="text-xs font-medium text-slate-500 hover:text-slate-900 dark:hover:text-white" x-show="!$store.uploads.active" @click="$store.uploads.clearFinished()">{{ __('Close') }}</button>
     </div>
     <ul class="max-h-72 divide-y divide-slate-100 overflow-y-auto dark:divide-white/[0.06]">

@@ -1,5 +1,5 @@
 <x-layouts.app :title="__('2FA codes')">
-    <div x-data="codesPage" @vault:unlocked.window="init()" class="mx-auto max-w-5xl">
+    <div x-data="codesPage" @hideroll:unlocked.window="init()" class="mx-auto max-w-5xl">
         <div class="mb-6 flex flex-wrap items-center gap-3">
             <div class="me-auto">
                 <h1 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">{{ __('2FA codes') }}</h1>
@@ -67,15 +67,15 @@
                         <div class="relative" x-data="{ open: false }" @click.outside="open = false">
                             <button type="button" class="inline-flex size-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-white/[0.06]" @click="open = !open"><i class="bi bi-three-dots-vertical"></i></button>
                             <div class="menu" x-show="open" x-cloak x-transition @click="open = false">
-                                <button type="button" class="menu-item" @click="togglePin(row)"><i class="bi bi-pin-angle"></i> <span x-text="row.data.pinned ? Vault.t('Unpin') : Vault.t('Pin to top')"></span></button>
+                                <button type="button" class="menu-item" @click="togglePin(row)"><i class="bi bi-pin-angle"></i> <span x-text="row.data.pinned ? Hideroll.t('Unpin') : Hideroll.t('Pin to top')"></span></button>
                                 <button type="button" class="menu-item" @click="openEdit(row)"><i class="bi bi-pencil"></i> {{ __('Edit') }}</button>
                                 <button type="button" class="menu-item text-rose-600" @click="remove(row)"><i class="bi bi-trash3"></i> {{ __('Delete') }}</button>
                             </div>
                         </div>
                     </div>
 
-                    <button type="button" class="mt-3 flex items-end justify-between gap-3 text-start" @click="row.data.type === 'hotp' ? nextHotp(row) : copy(row)" :title="row.data.type === 'hotp' ? Vault.t('Next code') : Vault.t('Copy')">
-                        <span class="ltr font-mono text-3xl font-semibold tracking-wider text-slate-900 tabular-nums dark:text-white" x-text="copiedId === row.id ? Vault.t('Copied') : pretty(row.code)"></span>
+                    <button type="button" class="mt-3 flex items-end justify-between gap-3 text-start" @click="row.data.type === 'hotp' ? nextHotp(row) : copy(row)" :title="row.data.type === 'hotp' ? Hideroll.t('Next code') : Hideroll.t('Copy')">
+                        <span class="ltr font-mono text-3xl font-semibold tracking-wider text-slate-900 tabular-nums dark:text-white" x-text="copiedId === row.id ? Hideroll.t('Copied') : pretty(row.code)"></span>
                         <span class="ltr flex items-center gap-2 text-xs text-slate-400" x-show="row.remaining !== null">
                             <span class="hidden tabular-nums sm:inline" x-text="pretty(row.next)"></span>
                             <svg viewBox="0 0 36 36" class="size-7 -rotate-90"><circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke-width="4" stroke-linecap="round" :stroke="row.remaining <= 5 ? '#f43f5e' : '#8b5cf6'" stroke-dasharray="94.25" :stroke-dashoffset="94.25 * (1 - row.progress)" class="transition-[stroke-dashoffset] duration-1000 ease-linear"/></svg>
@@ -94,7 +94,7 @@
         <div x-show="dialog === 'add' || dialog === 'edit'" x-cloak class="fixed inset-0 z-[65] flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm" @click.self="close()" @keydown.escape.window="close()">
             <div class="panel w-full max-w-lg p-6 animate-pop dark:bg-ink-900">
                 <div class="mb-4 flex items-center gap-3">
-                    <h2 class="me-auto font-semibold text-slate-900 dark:text-white" x-text="dialog === 'edit' ? Vault.t('Edit code') : Vault.t('Add code')"></h2>
+                    <h2 class="me-auto font-semibold text-slate-900 dark:text-white" x-text="dialog === 'edit' ? Hideroll.t('Edit code') : Hideroll.t('Add code')"></h2>
                     <button type="button" class="text-slate-400 hover:text-slate-700" @click="close()"><i class="bi bi-x-lg"></i></button>
                 </div>
 

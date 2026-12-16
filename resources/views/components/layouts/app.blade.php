@@ -56,7 +56,7 @@
             <div x-data class="rounded-xl bg-slate-100/80 px-3 py-2.5 text-xs text-slate-600 dark:bg-white/[0.04] dark:text-slate-400" x-show="$store.library" x-cloak>
                 <div class="mb-1.5 flex justify-between gap-2">
                     <span><i class="bi bi-hdd"></i> {{ __('Storage') }}</span>
-                    <span class="ltr tabular-nums" x-text="$store.library.storage.limit ? Vault.formatBytes($store.library.storage.used) + ' / ' + Vault.formatBytes($store.library.storage.limit) : Vault.formatBytes($store.library.storage.used)"></span>
+                    <span class="ltr tabular-nums" x-text="$store.library.storage.limit ? Hideroll.formatBytes($store.library.storage.used) + ' / ' + Hideroll.formatBytes($store.library.storage.limit) : Hideroll.formatBytes($store.library.storage.used)"></span>
                 </div>
                 <div class="h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10" x-show="$store.library.storage.limit">
                     <div class="h-full rounded-full bg-gradient-to-r from-brand-500 to-fuchsia-500" :style="`width: ${Math.min(100, $store.library.storage.used / ($store.library.storage.limit || 1) * 100)}%`"></div>
@@ -72,7 +72,7 @@
                     <div class="ltr truncate text-xs text-slate-500">{{ auth()->user()->email }}</div>
                 </div>
                 <button type="button" class="inline-flex size-8 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-rose-600 dark:hover:bg-white/[0.06]"
-                        @click="Vault.signOut()" title="{{ __('Sign out') }}" aria-label="{{ __('Sign out') }}">
+                        @click="Hideroll.signOut()" title="{{ __('Sign out') }}" aria-label="{{ __('Sign out') }}">
                     <i class="bi bi-box-arrow-right rtl:rotate-180"></i>
                 </button>
             </div>
@@ -94,7 +94,7 @@
                         <h1 class="mt-4 text-xl font-bold text-slate-900 dark:text-white">{{ __('Unlock your library') }}</h1>
                         <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">{{ __('Your password decrypts your keys on this device.') }}</p>
                     </div>
-                    <form class="panel space-y-4 p-6" x-data="unlockForm" @submit.prevent="submit" @vault:unlocked.window="$store.library.unlocked()">
+                    <form class="panel space-y-4 p-6" x-data="unlockForm" @submit.prevent="submit" @hideroll:unlocked.window="$store.library.unlocked()">
                         <x-password-input x-model="password" autocomplete="current-password" autofocus placeholder="{{ __('Password') }}" />
                         <label class="flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
                             <input type="checkbox" x-model="persistent" class="size-4 rounded border-slate-300 accent-brand-500"> {{ __('Keep me signed in on this device') }}
@@ -104,7 +104,7 @@
                             <span x-show="!busy">{{ __('Unlock') }}</span>
                             <i x-show="busy" x-cloak class="bi bi-arrow-repeat animate-spin"></i>
                         </button>
-                        <button type="button" class="btn w-full text-slate-500" @click="Vault.signOut()">{{ __('Sign out') }}</button>
+                        <button type="button" class="btn w-full text-slate-500" @click="Hideroll.signOut()">{{ __('Sign out') }}</button>
                     </form>
                 </div>
             </div>

@@ -5,7 +5,7 @@
  * fonts: cache first. API calls are never cached here (the codes page keeps
  * its own encrypted copy in localStorage).
  */
-const CACHE = 'vault-v1';
+const CACHE = 'hideroll-v1';
 const SHELL = ['/codes', '/favicon.svg'];
 
 self.addEventListener('install', (event) => {

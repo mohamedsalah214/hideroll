@@ -77,7 +77,7 @@
                 <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
                     <span x-text="countLabel()"></span>
                     @if ($view === 'trash')
-                        · {{ __('Items are deleted for good after :days days.', ['days' => config('vault.trash_days')]) }}
+                        · {{ __('Items are deleted for good after :days days.', ['days' => config('hideroll.trash_days')]) }}
                     @endif
                 </p>
             </div>
@@ -166,7 +166,7 @@
         {{-- Selection bar --}}
         <div x-show="selected.length" x-cloak x-transition
              class="fixed inset-x-0 bottom-4 z-[55] mx-auto flex w-fit max-w-[calc(100vw-2rem)] flex-wrap items-center gap-1 rounded-2xl border border-slate-200 bg-white p-2 shadow-2xl dark:border-white/10 dark:bg-ink-800">
-            <button type="button" class="btn btn-sm" @click="clearSelection()"><i class="bi bi-x-lg"></i> <span x-text="Vault.tc('{1} :count selected|[2,*] :count selected', selected.length)"></span></button>
+            <button type="button" class="btn btn-sm" @click="clearSelection()"><i class="bi bi-x-lg"></i> <span x-text="Hideroll.tc('{1} :count selected|[2,*] :count selected', selected.length)"></span></button>
             @if ($view === 'trash')
                 <button type="button" class="btn btn-ghost btn-sm" @click="restoreSelected()" :disabled="busy"><i class="bi bi-arrow-counterclockwise"></i> {{ __('Restore') }}</button>
                 <button type="button" class="btn btn-danger btn-sm" @click="deleteSelected()" :disabled="busy"><i class="bi bi-trash3"></i> {{ __('Delete for good') }}</button>
@@ -225,7 +225,7 @@
                     </template>
                     <div x-show="!original" class="flex flex-col items-center gap-3 text-white/70">
                         <i class="bi bi-arrow-repeat animate-spin text-3xl"></i>
-                        <span class="text-sm" x-text="Vault.t('Decrypting…') + (progress ? ' ' + Math.round(progress * 100) + '%' : '')"></span>
+                        <span class="text-sm" x-text="Hideroll.t('Decrypting…') + (progress ? ' ' + Math.round(progress * 100) + '%' : '')"></span>
                     </div>
 
                     <button type="button" class="absolute start-3 top-1/2 -translate-y-1/2 rounded-full bg-white/10 p-3 hover:bg-white/20" @click="step(-1)" x-show="viewer.index > 0" aria-label="{{ __('Previous') }}"><i class="bi bi-chevron-left rtl:rotate-180"></i></button>
@@ -237,7 +237,7 @@
                     <dl class="space-y-3">
                         <div><dt class="text-xs text-white/50">{{ __('Taken') }}</dt><dd x-text="formatDate(current.meta.takenAt)"></dd></div>
                         <div><dt class="text-xs text-white/50">{{ __('File') }}</dt><dd class="break-all" dir="auto" x-text="current.meta.name"></dd></div>
-                        <div><dt class="text-xs text-white/50">{{ __('Size') }}</dt><dd class="ltr" x-text="Vault.formatBytes(current.meta.size) + (current.meta.width ? ' · ' + current.meta.width + '×' + current.meta.height : '')"></dd></div>
+                        <div><dt class="text-xs text-white/50">{{ __('Size') }}</dt><dd class="ltr" x-text="Hideroll.formatBytes(current.meta.size) + (current.meta.width ? ' · ' + current.meta.width + '×' + current.meta.height : '')"></dd></div>
                         <div x-show="current.meta.camera"><dt class="text-xs text-white/50">{{ __('Camera') }}</dt><dd x-text="current.meta.camera"></dd></div>
                         <div x-show="current.meta.lat !== null && current.meta.lat !== undefined">
                             <dt class="text-xs text-white/50">{{ __('Place') }}</dt>
