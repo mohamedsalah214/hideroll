@@ -28,7 +28,7 @@ export async function readMetadata(file) {
 
     if (isImage(meta.type)) {
         try {
-            const exif = await exifr.parse(file, { gps: true, pick: ['DateTimeOriginal', 'CreateDate', 'Make', 'Model', 'ExifImageWidth', 'ExifImageHeight', 'latitude', 'longitude', 'OffsetTimeOriginal'] });
+            const exif = await exifr.parse(file, { gps: true, pick: ['DateTimeOriginal', 'CreateDate', 'Make', 'Model', 'ExifImageWidth', 'ExifImageHeight', 'GPSLatitude', 'GPSLatitudeRef', 'GPSLongitude', 'GPSLongitudeRef'] });
             if (exif) {
                 const taken = exif.DateTimeOriginal || exif.CreateDate;
                 if (taken instanceof Date && !Number.isNaN(taken.getTime())) meta.takenAt = taken.getTime();

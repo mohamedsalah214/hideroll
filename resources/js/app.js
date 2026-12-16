@@ -9,6 +9,7 @@ import { photosPage } from './photos.js';
 import { albumsPage, albumActions } from './albums.js';
 import { signOut } from './keys.js';
 import { sharedAlbum } from './share.js';
+import { mapPage } from './map.js';
 import { t, tc, formatBytes } from './i18n.js';
 
 window.Vault = window.Vault || {};
@@ -59,4 +60,5 @@ document.addEventListener('alpine:init', () => {
     Alpine.data('albumsPage', albumsPage);
     Alpine.data('albumActions', albumActions);
     Alpine.data('sharedAlbum', sharedAlbum);
+    Alpine.data('mapPage', mapPage);
 });

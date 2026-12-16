@@ -36,6 +36,16 @@ return [
         'mem' => 64 * 1024 * 1024,
     ],
 
+    /*
+    | Map tiles for the Map page. Only tile requests go to this server (the
+    | places themselves are decrypted in the browser). Use your own tile
+    | server for full privacy.
+    */
+    'map' => [
+        'tiles' => env('VAULT_MAP_TILES', 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'),
+        'attribution' => env('VAULT_MAP_ATTRIBUTION', '&copy; OpenStreetMap contributors'),
+    ],
+
     'locales' => [
         'en' => 'English',
         'ar' => 'Arabic',
