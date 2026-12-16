@@ -52,6 +52,7 @@ export function loginForm() {
 export function signupForm() {
     return {
         step: 'form', // form | phrase
+        invite: null,
         name: '',
         email: '',
         password: '',
@@ -100,6 +101,8 @@ export function signupForm() {
                 const { user } = await post('/api/auth/signup', {
                     name: this.name,
                     email: this.email,
+                    invite: this.invite || undefined,
+                    remember: this.persistent,
                     login_key: account.loginKey,
                     recovery_auth: account.recoveryAuth,
                     uploads_collection: { encrypted_key: wrapped.ciphertext, key_nonce: wrapped.nonce, encrypted_name: name.ciphertext, name_nonce: name.nonce },

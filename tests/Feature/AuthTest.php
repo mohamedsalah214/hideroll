@@ -166,4 +166,19 @@ class AuthTest extends TestCase
         $this->postJson('/api/auth/signup', $client->signup());
         $this->getJson('/api/account/keys')->assertOk()->assertJsonPath('keys.public_key', $client->attributes['public_key']);
     }
+
+    public function test_sign_up_remembers_the_browser_only_when_asked(): void
+    {
+        $this->postJson('/api/auth/signup', (new Client)->signup())->assertCreated()->assertCookieMissing($this->rememberCookie());
+        $this->postJson('/api/auth/logout');
+
+        config(['hideroll.registration' => 'open']);
+        $this->postJson('/api/auth/signup', (new Client('second@hideroll.test'))->signup() + ['remember' => true])
+            ->assertCreated()->assertCookie($this->rememberCookie(), null, false);
+    }
+
+    private function rememberCookie(): string
+    {
+        return auth()->guard()->getRecallerName();
+    }
 }

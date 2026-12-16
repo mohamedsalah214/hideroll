@@ -79,7 +79,7 @@ class AuthController extends Controller
             return $user;
         });
 
-        Auth::login($user, true);
+        Auth::login($user, $request->boolean('remember'));
         $request->session()->regenerate();
 
         return response()->json(['user' => $this->profile($user)], 201);
