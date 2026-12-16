@@ -1,8 +1,8 @@
-# Vault
+# Hideroll
 
 **Private photos and 2FA codes, end-to-end encrypted, on your own server.**
 
-Vault is a self-hosted home for your photo library and your authenticator codes, in the spirit of [Ente](https://ente.io). Everything is encrypted in the browser before it leaves your device. The server stores ciphertext and can't see your photos, your album names or your codes, even if someone gets hold of the database or the disk.
+Hideroll is a self-hosted home for your photo library and your authenticator codes, in the spirit of [Ente](https://ente.io). Everything is encrypted in the browser before it leaves your device. The server stores ciphertext and can't see your photos, your album names or your codes, even if someone gets hold of the database or the disk.
 
 Built with Laravel 13, Livewire 3, Alpine.js and libsodium. Works in English and Arabic (RTL), in light and dark.
 
@@ -25,7 +25,7 @@ Built with Laravel 13, Livewire 3, Alpine.js and libsodium. Works in English and
 
 - TOTP, HOTP and Steam codes, synced across your devices
 - Add a code by **scanning a QR code with the camera**, from a screenshot, by pasting an `otpauth://` link or by typing the secret
-- Import from Google Authenticator (export QR), Aegis, 2FAS, text lists, or a Vault backup
+- Import from Google Authenticator (export QR), Aegis, 2FAS, text lists, or a Hideroll backup
 - Export to an encrypted backup or a plain text list
 - Tags, search and pinned codes
 - **Works offline**: the codes page is cached by a service worker, so your codes still open without a connection
@@ -71,7 +71,7 @@ recovery phrase (24 words) ──▶ recovery key ──unwraps──▶ master 
 
 The master key is kept in `sessionStorage` for the tab, or in `localStorage` if you tick *Keep me signed in on this device*. Locking or signing out removes it.
 
-> Browsers only allow these APIs over **HTTPS** (or on `localhost`). Put Vault behind HTTPS before opening it to anyone else.
+> Browsers only allow these APIs over **HTTPS** (or on `localhost`). Put Hideroll behind HTTPS before opening it to anyone else.
 
 ## Running it
 
@@ -81,7 +81,7 @@ The master key is kept in `sessionStorage` for the tab, or in `localStorage` if 
 docker compose up -d
 ```
 
-Open <http://localhost:8000> and create the first account; it becomes the admin. The container runs the web server, the queue worker and the scheduler. Data lives in the `vault-data` volume.
+Open <http://localhost:8000> and create the first account; it becomes the admin. The container runs the web server, the queue worker and the scheduler. Data lives in the `hideroll-data` volume.
 
 ### By hand
 
@@ -103,21 +103,21 @@ Run the scheduler too (`php artisan schedule:work`, or a cron entry for `schedul
 
 | Variable | Default | What it does |
 |---|---|---|
-| `VAULT_REGISTRATION` | `invite` | Who can sign up: `open`, `invite` (invite links from the admin page) or `closed`. The first account can always be created. |
-| `VAULT_STORAGE_GB` | `10` | Storage for each new account. Empty means no limit. Admins can change it per user. |
-| `VAULT_DISK` | `vault` | `vault` stores files in `storage/app/vault`, `s3` uses the `AWS_*` settings. |
-| `VAULT_STORAGE_PATH` | | Another folder for the `vault` disk. |
-| `VAULT_MAX_ITEM_MB` | `2048` | Largest file you can upload. |
-| `VAULT_TRASH_DAYS` | `30` | How long deleted photos stay in the trash. |
-| `VAULT_MAP_TILES` | OpenStreetMap | Tile URL for the map. |
+| `HIDEROLL_REGISTRATION` | `invite` | Who can sign up: `open`, `invite` (invite links from the admin page) or `closed`. The first account can always be created. |
+| `HIDEROLL_STORAGE_GB` | `10` | Storage for each new account. Empty means no limit. Admins can change it per user. |
+| `HIDEROLL_DISK` | `hideroll` | `hideroll` stores files in `storage/app/hideroll`, `s3` uses the `AWS_*` settings. |
+| `HIDEROLL_STORAGE_PATH` | | Another folder for the `hideroll` disk. |
+| `HIDEROLL_MAX_ITEM_MB` | `2048` | Largest file you can upload. |
+| `HIDEROLL_TRASH_DAYS` | `30` | How long deleted photos stay in the trash. |
+| `HIDEROLL_MAP_TILES` | OpenStreetMap | Tile URL for the map. |
 | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`, `AWS_BUCKET`, `AWS_ENDPOINT` | | S3-compatible storage. |
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `php artisan vault:purge-trash` | Deletes photos that have been in the trash too long (daily). |
-| `php artisan vault:clean-up` | Removes uploads that were never finished (hourly). |
+| `php artisan hideroll:purge-trash` | Deletes photos that have been in the trash too long (daily). |
+| `php artisan hideroll:clean-up` | Removes uploads that were never finished (hourly). |
 
 ## Tests
 
