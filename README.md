@@ -75,6 +75,8 @@ The master key is kept in `sessionStorage` for the tab, or in `localStorage` if 
 
 ## Running it
 
+For shared hosting (cPanel) or a server behind HTTPS, see **[docs/DEPLOY.md](docs/DEPLOY.md)**.
+
 ### Docker
 
 ```bash
