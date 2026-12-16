@@ -1,0 +1,11 @@
+/.git
+/.github
+/node_modules
+/vendor
+/storage/*.key
+/storage/app/vault
+/storage/logs/*
+/database/*.sqlite*
+/tests
+.env
+.phpunit.result.cache
