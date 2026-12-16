@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CollectionController;
+use App\Http\Controllers\Api\ItemController;
+use App\Http\Controllers\Api\SyncController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => 'ok')->name('photos');
@@ -23,5 +26,27 @@ Route::prefix('api')->name('api.')->group(function () {
         Route::post('/auth/logout', [AuthController::class, 'logout'])->name('auth.logout');
         Route::get('/account/keys', [AuthController::class, 'keys'])->name('account.keys');
         Route::post('/account/password', [AuthController::class, 'changePassword'])->name('account.password');
+
+        Route::get('/sync', SyncController::class)->name('sync');
+
+        Route::post('/collections', [CollectionController::class, 'store'])->name('collections.store');
+        Route::patch('/collections/{collection}', [CollectionController::class, 'rename'])->name('collections.rename');
+        Route::delete('/collections/{collection}', [CollectionController::class, 'destroy'])->name('collections.destroy');
+        Route::post('/collections/{collection}/items', [CollectionController::class, 'addItems'])->name('collections.items.add');
+        Route::delete('/collections/{collection}/items', [CollectionController::class, 'removeItems'])->name('collections.items.remove');
+        Route::post('/collections/{collection}/share', [CollectionController::class, 'share'])->name('collections.share');
+        Route::delete('/collections/{collection}/share', [CollectionController::class, 'unshare'])->name('collections.unshare');
+
+        Route::post('/items', [ItemController::class, 'store'])->name('items.store');
+        Route::put('/items/{item}/parts/{index}', [ItemController::class, 'part'])->whereNumber('index')->name('items.part');
+        Route::put('/items/{item}/thumbnail', [ItemController::class, 'thumbnail'])->name('items.thumbnail.upload');
+        Route::post('/items/{item}/finalize', [ItemController::class, 'finalize'])->name('items.finalize');
+        Route::get('/items/{item}/content', [ItemController::class, 'content'])->name('items.content');
+        Route::get('/items/{item}/thumbnail', [ItemController::class, 'thumb'])->name('items.thumbnail');
+        Route::post('/items/favorite', [ItemController::class, 'favorite'])->name('items.favorite');
+        Route::post('/items/trash', [ItemController::class, 'trash'])->name('items.trash');
+        Route::post('/items/restore', [ItemController::class, 'restore'])->name('items.restore');
+        Route::post('/items/delete', [ItemController::class, 'destroy'])->name('items.destroy');
+        Route::post('/trash/empty', [ItemController::class, 'emptyTrash'])->name('trash.empty');
     });
 });
