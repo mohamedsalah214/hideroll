@@ -60,3 +60,25 @@ test('JSON and text round trips', async () => {
     const name = c.sealText('Summer 2026 ☀️', key);
     assert.equal(c.openText(name.ciphertext, name.nonce, key), 'Summer 2026 ☀️');
 });
+
+test('streaming encryption matches the one-shot format', async () => {
+    await c.ready();
+    const key = c.randomKey();
+    const plain = crypto.getRandomValues(new Uint8Array(2500));
+
+    const enc = c.encryptor(key);
+    const parts = [];
+    for (let at = 0; at < plain.length; at += 1024) {
+        parts.push(enc.push(plain.subarray(at, at + 1024), at + 1024 >= plain.length));
+    }
+    const joined = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+    let o = 0;
+    for (const p of parts) { joined.set(p, o); o += p.length; }
+
+    assert.deepEqual(c.decryptBytes(joined, enc.header, key, 1024), plain);
+
+    const dec = c.decryptor(enc.header, key);
+    const first = dec.pull(joined.subarray(0, 1024 + 17));
+    assert.equal(first.last, false);
+    assert.deepEqual(first.message, plain.subarray(0, 1024));
+});

@@ -241,3 +241,31 @@ export function masterKeyFromRecovery(recoveryKey, attributes) {
 export function recoveryKeyFromMaster(masterKey, attributes) {
     return open(attributes.recovery_key_with_master, attributes.recovery_key_with_master_nonce, masterKey);
 }
+
+/* ── Streaming, for files too big to hold twice in memory ─────────────── */
+
+/** Push plain chunks of exactly CHUNK_SIZE (the last may be shorter). */
+export function encryptor(key) {
+    const { state, header } = s().crypto_secretstream_xchacha20poly1305_init_push(key);
+
+    return {
+        header: toB64(header),
+        push(chunk, last) {
+            const tag = last ? s().crypto_secretstream_xchacha20poly1305_TAG_FINAL : s().crypto_secretstream_xchacha20poly1305_TAG_MESSAGE;
+            return s().crypto_secretstream_xchacha20poly1305_push(state, chunk, null, tag);
+        },
+    };
+}
+
+/** Pull encrypted chunks of CHUNK_SIZE + 17 bytes (the last may be shorter). */
+export function decryptor(header, key) {
+    const state = s().crypto_secretstream_xchacha20poly1305_init_pull(typeof header === 'string' ? fromB64(header) : header, key);
+
+    return {
+        pull(chunk) {
+            const result = s().crypto_secretstream_xchacha20poly1305_pull(state, chunk);
+            if (!result) throw new Error('Decryption failed: the file is damaged or the key is wrong');
+            return { message: result.message, last: result.tag === s().crypto_secretstream_xchacha20poly1305_TAG_FINAL };
+        },
+    };
+}
