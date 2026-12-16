@@ -36,10 +36,28 @@ class PageController extends Controller
     }
 
     /** Timeline views: all photos, favourites, trash, one album. */
-    public function photos(Request $request, string $view = 'all', ?int $album = null): View
+    public function photos(): View
     {
-        $titles = ['all' => __('Photos'), 'favorites' => __('Favorites'), 'trash' => __('Trash'), 'album' => __('Album')];
+        return $this->timeline('all', __('Photos'));
+    }
 
-        return view('photos.index', ['view' => $view, 'album' => $album, 'title' => $titles[$view] ?? __('Photos')]);
+    public function favorites(): View
+    {
+        return $this->timeline('favorites', __('Favorites'));
+    }
+
+    public function trash(): View
+    {
+        return $this->timeline('trash', __('Trash'));
+    }
+
+    public function album(int $album): View
+    {
+        return $this->timeline('album', __('Album'), $album);
+    }
+
+    protected function timeline(string $view, string $title, ?int $album = null): View
+    {
+        return view('photos.index', compact('view', 'title', 'album'));
     }
 }

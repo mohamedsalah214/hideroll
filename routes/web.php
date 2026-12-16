@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CollectionController;
 use App\Http\Controllers\Api\ItemController;
+use App\Http\Controllers\Api\PublicAlbumController;
 use App\Http\Controllers\Api\SyncController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\PageController;
@@ -10,6 +11,14 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/locale/{locale}', LocaleController::class)->name('locale');
 Route::get('/manifest.webmanifest', fn () => response(view('manifest'), 200, ['Content-Type' => 'application/manifest+json']))->name('manifest');
+
+// Shared albums: the key is in the link's #fragment and never reaches the server.
+Route::view('/s/{token}', 'share.show')->name('share');
+Route::middleware('throttle:120,1')->group(function () {
+    Route::get('/api/public/{token}', [PublicAlbumController::class, 'show'])->name('api.public.show');
+    Route::get('/api/public/{token}/items/{item}/thumbnail', [PublicAlbumController::class, 'thumbnail'])->whereNumber('item')->name('api.public.thumbnail');
+    Route::get('/api/public/{token}/items/{item}/content', [PublicAlbumController::class, 'content'])->whereNumber('item')->name('api.public.content');
+});
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [PageController::class, 'login'])->name('login');
@@ -19,9 +28,9 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::get('/', [PageController::class, 'photos'])->name('photos');
-    Route::get('/favorites', [PageController::class, 'photos'])->defaults('view', 'favorites')->name('favorites');
-    Route::get('/trash', [PageController::class, 'photos'])->defaults('view', 'trash')->name('trash');
-    Route::get('/albums/{album}', [PageController::class, 'photos'])->defaults('view', 'album')->whereNumber('album')->name('albums.show');
+    Route::get('/favorites', [PageController::class, 'favorites'])->name('favorites');
+    Route::get('/trash', [PageController::class, 'trash'])->name('trash');
+    Route::get('/albums/{album}', [PageController::class, 'album'])->whereNumber('album')->name('albums.show');
     Route::view('/albums', 'albums.index')->name('albums');
 });
 /*
