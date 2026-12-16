@@ -2,12 +2,13 @@
     "private": true,
     "type": "module",
     "scripts": {
+        "postinstall": "node scripts/fix-libsodium.mjs",
         "build": "npm run build:css && npm run build:js && npm run build:vendor",
         "build:css": "tailwindcss -i resources/css/app.css -o public/build/vault.css --minify",
         "build:js": "esbuild resources/js/app.js resources/js/sw.js --bundle --minify --format=iife --target=es2020 --outdir=public/build --entry-names=[name] --log-level=warning",
         "build:vendor": "node scripts/copy-vendor.mjs",
         "dev": "tailwindcss -i resources/css/app.css -o public/build/vault.css --watch",
-        "test": "node --test tests/js/"
+        "test": "node --test tests/js/*.test.mjs"
     },
     "devDependencies": {
         "@fontsource/ibm-plex-sans-arabic": "^5.0.0",
