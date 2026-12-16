@@ -35,7 +35,7 @@ class AuthController extends Controller
 
         return response()->json($user
             ? ['kek_salt' => $user->kek_salt, 'ops_limit' => $user->ops_limit, 'mem_limit' => $user->mem_limit]
-            : ['kek_salt' => base64_encode($this->fake($email, 'salt', 16)), 'ops_limit' => config('vault.kdf.ops'), 'mem_limit' => config('vault.kdf.mem')]);
+            : ['kek_salt' => base64_encode($this->fake($email, 'salt', 16)), 'ops_limit' => config('hideroll.kdf.ops'), 'mem_limit' => config('hideroll.kdf.mem')]);
     }
 
     public function signup(Request $request): JsonResponse
@@ -43,7 +43,7 @@ class AuthController extends Controller
         $first = User::query()->doesntExist();
         $invite = Invite::findUsable($request->input('invite'));
 
-        if (! $first && config('vault.registration') !== 'open' && ! ($invite && config('vault.registration') === 'invite')) {
+        if (! $first && config('hideroll.registration') !== 'open' && ! ($invite && config('hideroll.registration') === 'invite')) {
             abort(403, $request->filled('invite') ? __('This invite link is not valid any more.') : __('Sign-up is closed on this server.'));
         }
 
@@ -251,7 +251,7 @@ class AuthController extends Controller
 
     protected function defaultLimit(bool $admin): ?int
     {
-        $gb = config('vault.default_storage_gb');
+        $gb = config('hideroll.default_storage_gb');
 
         return $admin || $gb === null || $gb === '' ? null : (int) round((float) $gb * 1024 ** 3);
     }

@@ -45,7 +45,7 @@ class Invites extends Component
     {
         return view('livewire.admin.invites', [
             'invites' => Invite::query()->with('user')->latest()->limit(30)->get(),
-            'mode' => config('vault.registration'),
+            'mode' => config('hideroll.registration'),
         ]);
     }
 }

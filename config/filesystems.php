@@ -15,15 +15,15 @@ return [
         ],
 
         // Encrypted photos, videos and thumbnails. Nothing here is readable without the users' keys.
-        'vault' => [
+        'hideroll' => [
             'driver' => 'local',
-            'root' => env('VAULT_STORAGE_PATH', storage_path('app/vault')),
+            'root' => env('HIDEROLL_STORAGE_PATH', storage_path('app/hideroll')),
             'throw' => true,
             'report' => false,
         ],
 
         // Any S3-compatible service: AWS, Cloudflare R2, Backblaze B2, Wasabi, MinIO…
-        // Set VAULT_DISK=s3 and the AWS_* variables below.
+        // Set HIDEROLL_DISK=s3 and the AWS_* variables below.
         's3' => [
             'driver' => 's3',
             'key' => env('AWS_ACCESS_KEY_ID'),

@@ -7,10 +7,10 @@ use App\Library\ObjectStore;
 use App\Models\Item;
 use Illuminate\Console\Command;
 
-/** Deletes items that have been in the trash longer than VAULT_TRASH_DAYS. */
+/** Deletes items that have been in the trash longer than HIDEROLL_TRASH_DAYS. */
 class PurgeTrash extends Command
 {
-    protected $signature = 'vault:purge-trash';
+    protected $signature = 'hideroll:purge-trash';
 
     protected $description = 'Delete items that have been in the trash for too long';
 
@@ -20,7 +20,7 @@ class PurgeTrash extends Command
 
         Item::query()
             ->where('status', Item::READY)
-            ->where('trashed_at', '<=', now()->subDays(config('vault.trash_days')))
+            ->where('trashed_at', '<=', now()->subDays(config('hideroll.trash_days')))
             ->lazyById(200)
             ->each(function (Item $item) use ($store, &$count) {
                 ItemController::purge($item, $store);

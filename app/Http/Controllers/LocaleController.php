@@ -10,7 +10,7 @@ class LocaleController extends Controller
 {
     public function __invoke(Request $request, string $locale): RedirectResponse
     {
-        abort_unless(array_key_exists($locale, config('vault.locales')), 404);
+        abort_unless(array_key_exists($locale, config('hideroll.locales')), 404);
 
         $request->session()->put('locale', $locale);
 

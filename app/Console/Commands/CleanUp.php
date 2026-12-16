@@ -13,7 +13,7 @@ use Illuminate\Console\Command;
  */
 class CleanUp extends Command
 {
-    protected $signature = 'vault:clean-up';
+    protected $signature = 'hideroll:clean-up';
 
     protected $description = 'Remove abandoned uploads and old tombstones';
 

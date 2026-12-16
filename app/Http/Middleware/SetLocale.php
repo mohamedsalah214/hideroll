@@ -13,11 +13,11 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class SetLocale
 {
-    public const COOKIE = 'vault_locale';
+    public const COOKIE = 'hideroll_locale';
 
     public function handle(Request $request, Closure $next): Response
     {
-        $supported = array_keys(config('vault.locales'));
+        $supported = array_keys(config('hideroll.locales'));
         $locale = $request->hasSession() ? $request->session()->get('locale') : null;
         $locale ??= $request->cookie(self::COOKIE);
 

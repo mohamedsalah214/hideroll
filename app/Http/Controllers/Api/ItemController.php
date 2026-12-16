@@ -27,7 +27,7 @@ class ItemController extends Controller
     public function store(Request $request): JsonResponse
     {
         $user = $request->user();
-        $max = config('vault.max_item_mb') * 1024 * 1024;
+        $max = config('hideroll.max_item_mb') * 1024 * 1024;
 
         $data = $request->validate([
             'size' => ['required', 'integer', 'min:17', "max:{$max}"],
@@ -67,14 +67,14 @@ class ItemController extends Controller
             return $item;
         });
 
-        return response()->json(['id' => $item->id, 'part_size' => config('vault.part_mb') * 1024 * 1024], 201);
+        return response()->json(['id' => $item->id, 'part_size' => config('hideroll.part_mb') * 1024 * 1024], 201);
     }
 
     /** One part of the encrypted content, in order, as the raw request body. */
     public function part(Request $request, Item $item, int $index): JsonResponse
     {
         $this->uploading($request, $item);
-        $partSize = config('vault.part_mb') * 1024 * 1024;
+        $partSize = config('hideroll.part_mb') * 1024 * 1024;
 
         abort_unless($item->uploaded_bytes === $index * $partSize, 409, __('Parts must be sent in order.'));
         abort_if((int) $request->header('Content-Length') > $partSize, 413, __('The part is too large.'));

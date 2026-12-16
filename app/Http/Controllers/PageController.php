@@ -14,7 +14,7 @@ class PageController extends Controller
 {
     public function login(): View
     {
-        return view('auth.login', ['canSignUp' => config('vault.registration') === 'open' || User::query()->doesntExist()]);
+        return view('auth.login', ['canSignUp' => config('hideroll.registration') === 'open' || User::query()->doesntExist()]);
     }
 
     public function signup(Request $request): View
@@ -24,7 +24,7 @@ class PageController extends Controller
 
         return view('auth.signup', [
             'first' => $first,
-            'allowed' => $first || config('vault.registration') === 'open' || ($invite && config('vault.registration') === 'invite'),
+            'allowed' => $first || config('hideroll.registration') === 'open' || ($invite && config('hideroll.registration') === 'invite'),
             'invite' => $invite?->token,
             'inviteEmail' => $invite?->email,
         ]);

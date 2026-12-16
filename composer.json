@@ -1,6 +1,6 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "mohamedsalah214/vault",
+    "name": "mohamedsalah214/hideroll",
     "type": "project",
     "description": "Self-hosted, end-to-end encrypted photo storage and two-factor authenticator, built with Laravel and Livewire.",
     "keywords": [

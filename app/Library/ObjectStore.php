@@ -15,7 +15,7 @@ class ObjectStore
 {
     public function disk(): Filesystem
     {
-        return Storage::disk(config('vault.disk', 'vault'));
+        return Storage::disk(config('hideroll.disk', 'hideroll'));
     }
 
     public function contentPath(Item $item): string
