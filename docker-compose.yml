@@ -1,29 +1,29 @@
-# Vault in one container (web + queue + scheduler).
+# Hideroll in one container (web + queue + scheduler).
 #   docker compose up -d   →   open http://localhost:8000 and create the first (admin) account.
 #
 # Browsers allow the encryption APIs only over HTTPS (or on localhost), so put
 # it behind HTTPS (Caddy, Nginx, Cloudflare Tunnel…) before opening it to others.
 
 services:
-  vault:
+  hideroll:
     build: .
     ports:
       - "8000:8000"
     environment:
       APP_URL: http://localhost:8000
       APP_TIMEZONE: Africa/Cairo
-      VAULT_REGISTRATION: invite   # open | invite | closed
-      VAULT_STORAGE_GB: 10         # per new account; empty = no limit
+      HIDEROLL_REGISTRATION: invite   # open | invite | closed
+      HIDEROLL_STORAGE_GB: 10         # per new account; empty = no limit
       # Store encrypted files in S3, R2, B2 or MinIO instead of the volume:
-      # VAULT_DISK: s3
+      # HIDEROLL_DISK: s3
       # AWS_ACCESS_KEY_ID: ...
       # AWS_SECRET_ACCESS_KEY: ...
       # AWS_DEFAULT_REGION: auto
-      # AWS_BUCKET: vault
+      # AWS_BUCKET: hideroll
       # AWS_ENDPOINT: https://<account>.r2.cloudflarestorage.com
     volumes:
-      - vault-data:/app/storage
+      - hideroll-data:/app/storage
     restart: unless-stopped
 
 volumes:
-  vault-data:
+  hideroll-data:

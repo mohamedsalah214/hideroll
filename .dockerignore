@@ -3,7 +3,7 @@
 /node_modules
 /vendor
 /storage/*.key
-/storage/app/vault
+/storage/app/hideroll
 /storage/logs/*
 /database/*.sqlite*
 /tests

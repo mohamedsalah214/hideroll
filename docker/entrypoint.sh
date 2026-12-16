@@ -3,7 +3,7 @@ set -e
 cd /app
 
 # /app/storage is a volume: recreate Laravel's folders on first start.
-mkdir -p storage/app/public storage/app/private storage/app/vault storage/app/staging \
+mkdir -p storage/app/public storage/app/private storage/app/hideroll storage/app/staging \
          storage/framework/cache/data storage/framework/sessions storage/framework/views \
          storage/logs storage/database
 

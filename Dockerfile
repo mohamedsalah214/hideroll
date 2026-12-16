@@ -20,7 +20,7 @@ RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-in
 COPY . .
 RUN composer dump-autoload --optimize --no-dev \
     && cp docker/Caddyfile /etc/caddy/Caddyfile \
-    && cp docker/supervisord.conf /etc/supervisor/conf.d/vault.conf \
+    && cp docker/supervisord.conf /etc/supervisor/conf.d/hideroll.conf \
     && chmod +x docker/entrypoint.sh
 
 ENV APP_ENV=production \
@@ -31,11 +31,11 @@ ENV APP_ENV=production \
     APP_TIMEZONE=UTC \
     LOG_CHANNEL=stderr \
     DB_CONNECTION=sqlite \
-    DB_DATABASE=/app/storage/database/vault.sqlite \
+    DB_DATABASE=/app/storage/database/hideroll.sqlite \
     SESSION_DRIVER=database \
     CACHE_STORE=database \
     QUEUE_CONNECTION=database \
-    VAULT_STORAGE_PATH=/app/storage/app/vault \
+    HIDEROLL_STORAGE_PATH=/app/storage/app/hideroll \
     SERVER_NAME=:8000
 
 EXPOSE 8000

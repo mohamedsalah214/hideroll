@@ -19,4 +19,4 @@ yarn-error.log
 /.vscode
 /.zed
 /public/build/*.map
-/storage/app/vault
+/storage/app/hideroll
